@@ -42,3 +42,4 @@ module "compute" {
 
 # terraform destroy -target="module.compute" --auto-approve
 # sudo tail -n 100 /var/log/cloud-init-output.log
+# terraform import module.keypair.aws_key_pair.k8s_key mizan
