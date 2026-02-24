@@ -10,7 +10,7 @@ terraform {
 }
 
 provider "aws" {
-  region  = "eu-west-2"
+  region  = "ap-southeast-2"
   profile = "mizan"
 }
 
@@ -28,7 +28,7 @@ module "security" {
 # KEYPAIR MODULE
 module "keypair" {
   source   = "./modules/keypair"
-  key_name = "mizan-sa-east-1"
+  key_name = "mizan"
 }
 
 # COMPUTE MODULE
