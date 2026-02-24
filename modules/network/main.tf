@@ -1,15 +1,10 @@
-############################
-# AVAILABLE AZs (DYNAMIC)
-############################
 
+# AVAILABLE AZs (DYNAMIC)
 data "aws_availability_zones" "available" {
   state = "available"
 }
 
-############################
 # VPC
-############################
-
 resource "aws_vpc" "k8s_vpc" {
   cidr_block           = "10.0.0.0/16"
   enable_dns_support   = true
@@ -20,10 +15,8 @@ resource "aws_vpc" "k8s_vpc" {
   }
 }
 
-############################
-# PUBLIC SUBNET (AZ #1)
-############################
 
+# PUBLIC SUBNET (AZ #1)
 resource "aws_subnet" "public_subnet" {
   vpc_id                  = aws_vpc.k8s_vpc.id
   cidr_block              = "10.0.1.0/24"
@@ -35,10 +28,7 @@ resource "aws_subnet" "public_subnet" {
   }
 }
 
-############################
 # PRIVATE SUBNET (AZ #2)
-############################
-
 resource "aws_subnet" "private_subnet" {
   vpc_id            = aws_vpc.k8s_vpc.id
   cidr_block        = "10.0.2.0/24"
@@ -49,10 +39,8 @@ resource "aws_subnet" "private_subnet" {
   }
 }
 
-############################
-# INTERNET GATEWAY
-############################
 
+# INTERNET GATEWAY
 resource "aws_internet_gateway" "gw" {
   vpc_id = aws_vpc.k8s_vpc.id
 
@@ -61,10 +49,7 @@ resource "aws_internet_gateway" "gw" {
   }
 }
 
-############################
 # PUBLIC ROUTE TABLE
-############################
-
 resource "aws_route_table" "public_rt" {
   vpc_id = aws_vpc.k8s_vpc.id
 
@@ -83,9 +68,7 @@ resource "aws_route_table_association" "public_assoc" {
   route_table_id = aws_route_table.public_rt.id
 }
 
-############################
 # NAT GATEWAY
-############################
 
 resource "aws_eip" "nat_eip" {
   domain = "vpc"
@@ -106,10 +89,8 @@ resource "aws_nat_gateway" "nat" {
   }
 }
 
-############################
-# PRIVATE ROUTE TABLE
-############################
 
+# PRIVATE ROUTE TABLE
 resource "aws_route_table" "private_rt" {
   vpc_id = aws_vpc.k8s_vpc.id
 

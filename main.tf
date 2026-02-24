@@ -1,38 +1,37 @@
+terraform {
+  required_version = ">= 1.0"
+
+  required_providers {
+    aws = {
+      source  = "hashicorp/aws"
+      version = "~> 5.0"
+    }
+  }
+}
+
 provider "aws" {
-  region  = "eu-north-1"
+  region  = "eu-west-2"
   profile = "mizan"
 }
 
-#########################
 # NETWORK MODULE
-#########################
-
 module "network" {
   source = "./modules/network"
 }
 
-#########################
 # SECURITY MODULE
-#########################
-
 module "security" {
   source = "./modules/security"
   vpc_id = module.network.vpc_id
 }
 
-#########################
 # KEYPAIR MODULE
-#########################
-
 module "keypair" {
   source   = "./modules/keypair"
   key_name = "mizan-sa-east-1"
 }
 
-#########################
 # COMPUTE MODULE
-#########################
-
 module "compute" {
   source            = "./modules/compute"
   public_subnet_id  = module.network.public_subnet_id

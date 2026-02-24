@@ -13,10 +13,8 @@ data "aws_ami" "ubuntu" {
   }
 }
 
-############################
-# CONTROL PLANE
-############################
 
+# CONTROL PLANE
 resource "aws_instance" "control_plane" {
   ami                         = data.aws_ami.ubuntu.id
   instance_type               = "t3.medium"
@@ -32,10 +30,7 @@ resource "aws_instance" "control_plane" {
   }
 }
 
-############################
 # WORKERS
-############################
-
 resource "aws_instance" "worker" {
   count                       = 2
   ami                         = data.aws_ami.ubuntu.id

@@ -42,8 +42,8 @@ apt-mark hold kubelet kubeadm
 
 # Wait for control plane nginx
 echo "Waiting for control plane..."
-until curl -s http://${control_plane_private_ip}/join.sh; do
-  sleep 10
+until curl -sf http://${control_plane_private_ip}/join.sh -o /dev/null; do
+  sleep 5
 done
 
 # Download and execute join command
