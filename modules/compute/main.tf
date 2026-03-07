@@ -17,7 +17,7 @@ data "aws_ami" "ubuntu" {
 # CONTROL PLANE
 resource "aws_instance" "control_plane" {
   ami                         = data.aws_ami.ubuntu.id
-  instance_type               = "t3.medium"
+  instance_type               = "t2.medium"
   subnet_id                   = var.public_subnet_id
   vpc_security_group_ids      = [var.security_group_id]
   key_name                    = var.key_name
@@ -34,7 +34,7 @@ resource "aws_instance" "control_plane" {
 resource "aws_instance" "worker" {
   count                       = 2
   ami                         = data.aws_ami.ubuntu.id
-  instance_type               = "t3.small"
+  instance_type               = "t2.medium"
   subnet_id                   = var.private_subnet_id
   vpc_security_group_ids      = [var.security_group_id]
   key_name                    = var.key_name
