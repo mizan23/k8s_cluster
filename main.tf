@@ -7,12 +7,24 @@ terraform {
       version = "~> 5.0"
     }
   }
+
+  
+  backend "s3" {
+    bucket  = "mizan-terraform-state"
+    key     = "k8s-cluster/terraform.tfstate"
+    region  = "us-east-1"
+    profile = "mizan23"
+    encrypt = true
+  }
+
 }
 
 provider "aws" {
   region  = "us-east-1"
   profile = "mizan23"
 }
+
+
 
 # NETWORK MODULE
 module "network" {

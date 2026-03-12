@@ -26,9 +26,15 @@ resource "aws_instance" "control_plane" {
   user_data = file("${path.module}/control-plane.sh")
 
   root_block_device {
-    volume_size = 30
+    volume_size = 20
     volume_type = "gp3"
   }
+
+  # Ensure networking resources are ready first
+  depends_on = [
+    var.public_subnet_id,
+    var.security_group_id
+  ]
 
   
 
@@ -53,7 +59,7 @@ resource "aws_instance" "worker" {
   })
 
   root_block_device {
-    volume_size = 30
+    volume_size = 20
     volume_type = "gp3"
   }
 
