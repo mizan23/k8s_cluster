@@ -63,6 +63,12 @@ systemctl enable kubelet
 # -------------------------
 echo "Waiting for control plane..."
 
+until nc -z ${control_plane_private_ip} 6443; do
+  echo "Waiting for control plane..."
+  sleep 10
+done
+
+
 until curl -sf http://${control_plane_private_ip}/join.sh -o /dev/null; do
   sleep 5
 done

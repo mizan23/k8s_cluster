@@ -17,7 +17,7 @@ data "aws_ami" "ubuntu" {
 # CONTROL PLANE
 resource "aws_instance" "control_plane" {
   ami                         = data.aws_ami.ubuntu.id
-  instance_type               = "t2.medium"
+  instance_type               = "c7i-flex.large"
   subnet_id                   = var.public_subnet_id
   vpc_security_group_ids      = [var.security_group_id]
   key_name                    = var.key_name
@@ -25,16 +25,24 @@ resource "aws_instance" "control_plane" {
 
   user_data = file("${path.module}/control-plane.sh")
 
+  root_block_device {
+    volume_size = 30
+    volume_type = "gp3"
+  }
+
+  
+
   tags = {
     Name = "k8s-control-plane"
   }
 }
 
+
 # WORKERS
 resource "aws_instance" "worker" {
   count                       = 2
   ami                         = data.aws_ami.ubuntu.id
-  instance_type               = "t2.medium"
+  instance_type               = "c7i-flex.large"
   subnet_id                   = var.private_subnet_id
   vpc_security_group_ids      = [var.security_group_id]
   key_name                    = var.key_name
@@ -43,6 +51,11 @@ resource "aws_instance" "worker" {
   user_data = templatefile("${path.module}/worker.sh", {
     control_plane_private_ip = aws_instance.control_plane.private_ip
   })
+
+  root_block_device {
+    volume_size = 30
+    volume_type = "gp3"
+  }
 
   depends_on = [aws_instance.control_plane]
 

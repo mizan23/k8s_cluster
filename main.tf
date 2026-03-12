@@ -10,8 +10,8 @@ terraform {
 }
 
 provider "aws" {
-  region  = "ap-southeast-2"
-  profile = "mizan"
+  region  = "us-east-1"
+  profile = "mizan23"
 }
 
 # NETWORK MODULE
@@ -23,6 +23,8 @@ module "network" {
 module "security" {
   source = "./modules/security"
   vpc_id = module.network.vpc_id
+
+  depends_on = [module.network]
 }
 
 # KEYPAIR MODULE
@@ -38,6 +40,13 @@ module "compute" {
   private_subnet_id = module.network.private_subnet_id
   security_group_id = module.security.security_group_id
   key_name          = module.keypair.key_name
+
+  depends_on = [
+    module.network,
+    module.security,
+    module.keypair
+  ]
+
 }
 
 # terraform destroy -target="module.compute" --auto-approve
